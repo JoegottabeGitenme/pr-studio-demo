@@ -6,7 +6,10 @@ from collections.abc import Sequence
 
 
 def percentile(values: Sequence[float], p: float) -> float:
-    """Return the p-th percentile (0 <= p <= 100) by linear interpolation."""
+    """Return the p-th percentile by linear interpolation.
+
+    p is inclusive: 0 returns the smallest value and 100 the largest.
+    """
     if not values:
         raise ValueError("values must not be empty")
     if not 0 <= p <= 100:
