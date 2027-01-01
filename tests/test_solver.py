@@ -1,6 +1,6 @@
 import pytest
 
-from solver import add, clamp, is_even, multiply
+from solver import add, clamp, is_even, mean, multiply
 
 
 def test_add():
@@ -25,3 +25,12 @@ def test_clamp():
 def test_clamp_rejects_inverted_bounds():
     with pytest.raises(ValueError):
         clamp(5, 10, 0)
+
+
+def test_mean():
+    assert mean([2, 4, 6]) == 4
+
+
+def test_mean_rejects_empty():
+    with pytest.raises(ValueError):
+        mean([])
