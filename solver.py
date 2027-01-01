@@ -23,3 +23,10 @@ def clamp(value: float, low: float, high: float) -> float:
     if low > high:
         raise ValueError("low must not exceed high")
     return max(low, min(high, value))
+
+
+def mean(values: list[float]) -> float:
+    """Return the arithmetic mean of a non-empty sample."""
+    if not values:
+        raise ValueError("values must not be empty")
+    return sum(values) / len(values)
